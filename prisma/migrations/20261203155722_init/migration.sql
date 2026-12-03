@@ -20,17 +20,9 @@ CREATE TABLE "Users" (
     "gender" "Gender" NOT NULL,
     "birth_date" DATE NOT NULL,
     "password" VARCHAR(128) NOT NULL,
+    "phone_number" VARCHAR(32),
 
     CONSTRAINT "Users_pkey" PRIMARY KEY ("id")
-);
-
--- CreateTable
-CREATE TABLE "Phone_numbers" (
-    "id" SERIAL NOT NULL,
-    "user_id" INTEGER NOT NULL,
-    "phone_number" VARCHAR(32) NOT NULL,
-
-    CONSTRAINT "Phone_numbers_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
@@ -39,8 +31,6 @@ CREATE TABLE "Permissions" (
     "resource" VARCHAR(32) NOT NULL,
     "action" VARCHAR(32) NOT NULL,
     "description" TEXT,
-    "is_teacher_only" BOOLEAN NOT NULL,
-    "is_student_only" BOOLEAN NOT NULL,
 
     CONSTRAINT "Permissions_pkey" PRIMARY KEY ("id")
 );
@@ -82,9 +72,9 @@ CREATE TABLE "UserRoles" (
 -- CreateTable
 CREATE TABLE "Languages" (
     "id" SERIAL NOT NULL,
-    "title" TEXT NOT NULL,
-    "native_title" TEXT NOT NULL,
-    "short_code" TEXT NOT NULL,
+    "title" VARCHAR(64) NOT NULL,
+    "native_title" VARCHAR(64) NOT NULL,
+    "short_code" VARCHAR(8) NOT NULL,
     "is_rtl" BOOLEAN NOT NULL DEFAULT false,
 
     CONSTRAINT "Languages_pkey" PRIMARY KEY ("id")
@@ -94,8 +84,8 @@ CREATE TABLE "Languages" (
 CREATE TABLE "Parts_of_speech" (
     "id" SERIAL NOT NULL,
     "language_id" INTEGER NOT NULL,
-    "title" TEXT NOT NULL,
-    "short_title" TEXT,
+    "title" VARCHAR(64) NOT NULL,
+    "short_title" VARCHAR(16),
     "description" TEXT,
     "position" INTEGER NOT NULL DEFAULT 1,
 
@@ -196,8 +186,8 @@ CREATE TABLE "Pronunciations" (
     "id" SERIAL NOT NULL,
     "word_id" INTEGER NOT NULL,
     "category_id" INTEGER NOT NULL,
-    "value" TEXT NOT NULL,
-    "audio" TEXT,
+    "value" VARCHAR(128) NOT NULL,
+    "audio" VARCHAR(256),
 
     CONSTRAINT "Pronunciations_pkey" PRIMARY KEY ("id")
 );
@@ -257,8 +247,8 @@ CREATE TABLE "Translations" (
     "dictionary_id" INTEGER NOT NULL,
     "word_id" INTEGER NOT NULL,
     "meaning_id" INTEGER NOT NULL,
-    "value" TEXT NOT NULL,
-    "normalized_value" TEXT NOT NULL,
+    "value" VARCHAR(512) NOT NULL,
+    "normalized_value" VARCHAR(512) NOT NULL,
     "notes" TEXT,
     "position" INTEGER NOT NULL DEFAULT 1,
 
@@ -269,8 +259,8 @@ CREATE TABLE "Translations" (
 CREATE TABLE "Collocations" (
     "id" SERIAL NOT NULL,
     "meaning_id" INTEGER NOT NULL,
-    "value" TEXT NOT NULL,
-    "normalized_value" TEXT NOT NULL,
+    "value" VARCHAR(256) NOT NULL,
+    "normalized_value" VARCHAR(256) NOT NULL,
     "notes" TEXT,
     "position" INTEGER NOT NULL DEFAULT 1,
 
@@ -326,6 +316,9 @@ CREATE TABLE "Word_list_items" (
 CREATE UNIQUE INDEX "Users_username_key" ON "Users"("username");
 
 -- CreateIndex
+CREATE UNIQUE INDEX "Permissions_resource_action_key" ON "Permissions"("resource", "action");
+
+-- CreateIndex
 CREATE UNIQUE INDEX "Roles_title_key" ON "Roles"("title");
 
 -- CreateIndex
@@ -345,9 +338,6 @@ CREATE UNIQUE INDEX "Property_categories_language_id_title_key" ON "Property_cat
 
 -- CreateIndex
 CREATE UNIQUE INDEX "Domains_language_id_parent_id_title_key" ON "Domains"("language_id", "parent_id", "title");
-
--- AddForeignKey
-ALTER TABLE "Phone_numbers" ADD CONSTRAINT "Phone_numbers_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "Users"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "RolePermissions" ADD CONSTRAINT "RolePermissions_role_id_fkey" FOREIGN KEY ("role_id") REFERENCES "Roles"("id") ON DELETE RESTRICT ON UPDATE CASCADE;

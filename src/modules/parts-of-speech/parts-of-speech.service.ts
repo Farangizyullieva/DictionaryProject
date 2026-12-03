@@ -1,14 +1,25 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreatePartsOfSpeechDto } from './dto/create-parts-of-speech.dto';
 import { UpdatePartsOfSpeechDto } from './dto/update-parts-of-speech.dto';
 
+import { PrismaService } from '../../config/database/prisma.service';
+import { successRes } from '../../common/helper/success-response';
+
 @Injectable()
 export class PartsOfSpeechService {
-  create(createPartsOfSpeechDto: CreatePartsOfSpeechDto) {
-    return 'This action adds a new partsOfSpeech';
+  constructor (private readonly prisma : PrismaService) {}
+  async create(dto: CreatePartsOfSpeechDto) {
+    
+    const language = await this.prisma.languages.findUnique({where : {id : dto.language_id},})
+    if (!language) {
+      throw new NotFoundException('Bu til topilmadi')
+    }
+    const partOfSpeech = await this.prisma.parts_of_speech.create({data : dto})
+    return successRes(partOfSpeech, 201)
   }
 
-  findAll() {
+  async findAll() {
+  
     return `This action returns all partsOfSpeech`;
   }
 

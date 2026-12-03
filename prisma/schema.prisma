@@ -1,12 +1,17 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
 generator client {
-  provider     = "prisma-client"
-  output       = "../generated/prisma"
-  moduleFormat = "cjs"
+  provider = "prisma-client"
+  output   = "../generated/prisma"
 }
 
 datasource db {
   provider = "postgresql"
 }
+
 
 enum Gender {
   male
@@ -22,19 +27,11 @@ model Users {
   gender             Gender
   birth_date         DateTime               @db.Date
   password           String                 @db.VarChar(128)
-  phoneNumbers       Phone_numbers[]
+  phone_number       String?                @db.VarChar(32)
   userPermissions    UserPermissions[]
   userRoles          UserRoles[]
   userWordProgresses User_word_progress[]
   wordListCategories Word_list_categories[]
-}
-
-model Phone_numbers {
-  id           Int    @id @default(autoincrement())
-  user_id      Int
-  phone_number String @db.VarChar(32)
-
-  user Users @relation(fields: [user_id], references: [id])
 }
 
 model Permissions {
@@ -42,10 +39,10 @@ model Permissions {
   resource        String            @db.VarChar(32)
   action          String            @db.VarChar(32)
   description     String?
-  is_teacher_only Boolean
-  is_student_only Boolean
   rolePermissions RolePermissions[]
   userPermissions UserPermissions[]
+
+  @@unique([resource, action])
 }
 
 model Roles {
@@ -106,9 +103,9 @@ enum thesaurusRelationType {
 
 model Languages {
   id           Int    @id @default(autoincrement())
-  title        String @unique
-  native_title String @unique
-  short_code   String @unique
+  title        String @unique @db.VarChar(64)
+  native_title String @unique @db.VarChar(64)
+  short_code   String @unique @db.VarChar(8)
 
   is_rtl                  Boolean                    @default(false)
   partsOfSpeeches         Parts_of_speech[]
@@ -125,8 +122,8 @@ model Parts_of_speech {
   language_id Int
   language    Languages @relation(fields: [language_id], references: [id])
 
-  title       String
-  short_title String?
+  title       String  @db.VarChar(64)
+  short_title String? @db.VarChar(16)
   description String?
 
   position Int @default(1)
@@ -260,8 +257,8 @@ model Pronunciations {
   category_id Int
   category    Pronunciation_categories @relation(fields: [category_id], references: [id])
 
-  value String
-  audio String?
+  value String  @db.VarChar(128)
+  audio String? @db.VarChar(256)
 }
 
 model Meanings {
@@ -332,9 +329,9 @@ model Translations {
   meaning_id    Int
   meaning       Meanings     @relation(fields: [meaning_id], references: [id])
 
-  value            String
-  normalized_value String
-  notes            String?
+  value            String  @db.VarChar(512)
+  normalized_value String  @db.VarChar(512)
+  notes            String? @db.Text
 
   position Int @default(1)
 }
@@ -353,9 +350,9 @@ model Collocations {
   meaning_id Int
   meaning    Meanings @relation(fields: [meaning_id], references: [id])
 
-  value            String
-  normalized_value String
-  notes            String?
+  value            String  @db.VarChar(256)
+  normalized_value String  @db.VarChar(256)
+  notes            String? @db.Text
 
   position Int @default(1)
 }

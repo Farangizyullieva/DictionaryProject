@@ -1,15 +1,10 @@
-export enum Roles {
-  SUPERADMIN = 'SUPERADMIN',
-  USER = "USER"
-}
-
-export enum learningStatus {
+export enum LearningStatus {
   new = 'new',
   learning = 'learning',
   mastered = 'mastered'
 }
 
-export enum cefrLevel {
+export enum CefrLevel {
   a1 = 'a1',
   a2 = 'a2',
   b1 = 'b1',
@@ -18,7 +13,7 @@ export enum cefrLevel {
   c2 = 'c2'
 }
 
-export enum thesaurusRelationType {
+export enum ThesaurusRelationType {
   synonym = 'synonym',
   antonym = 'antonym',
   hypernym = 'hypernym',
@@ -38,4 +33,26 @@ export enum thesaurusRelationType {
 export enum Gender {
   male = 'male',
   female = 'female'
+}
+
+export enum Roles {
+  SUPERADMIN = 'SUPERADMIN',
+  USER = 'USER',
+}
+
+export enum Resources {
+  USER = 'USER',
+  ROLE = 'ROLE',
+  PERMISSION = 'PERMISSION',
+  DICTIONARY = 'DICTIONARY',
+  WORD = 'WORD',
+  MEANING = 'MEANING',
+  EXAMPLE = 'EXAMPLE',
+}
+
+export enum Actions {
+  CREATE = 'CREATE',
+  READ = 'READ',
+  UPDATE = 'UPDATE',
+  DELETE = 'DELETE',
 }

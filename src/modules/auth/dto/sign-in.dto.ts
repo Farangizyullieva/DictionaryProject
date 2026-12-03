@@ -3,26 +3,14 @@ import { IsNotEmpty, IsPhoneNumber, IsString} from 'class-validator';
 
 export class SignInDto {
 
-     @ApiProperty({
-        type : String , 
-        example : 'Farangiz'
-
-
-    })
-
-       @IsString()
+    @IsString()
       @IsNotEmpty()
       username!: string
 
-    @ApiProperty({
-        type : String , 
-        example : '+998770045822'
 
-
-    })
-     @IsPhoneNumber('UZ')
+    @IsString()
      @IsNotEmpty()
-      phone!: string;
+      password!: string;
 
 
    

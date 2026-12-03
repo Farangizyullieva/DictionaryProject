@@ -1,4 +1,4 @@
-import { IPayload } from '../../Interface/IPayload.js';
+import { IPayload } from '../../Interface/IPayload.interface.js';
 import { JwtService, JwtSignOptions } from '@nestjs/jwt';
 import { env } from '../../../config/index.js';
 import { UnauthorizedException } from '@nestjs/common';

@@ -5,8 +5,9 @@ import {
 import { PrismaService } from '../../config/database/prisma.service';
 import { Crypt } from '../../common/Infrastructure/Lib/Crypt';
 import { Token } from '../../common/Infrastructure/Lib/Token';
-import { IPayload } from '../../common/Interface/IPayload';
+import { IPayload } from '../../common/Interface/IPayload.interface';
 import { successRes } from '../../common/helper/success-response';
+
 import type { Response } from 'express';
 
 @Injectable()
@@ -16,6 +17,7 @@ export class AuthService {
     async signin(username: string, password: string, res: Response,) {
         const user = await this.prisma.users.findUnique({
             where: { username },
+         
             include: {
                 userRoles: {
                     include: {
@@ -24,10 +26,13 @@ export class AuthService {
                 },
             },
         });
+        console.log('USER:', user);
 
         if (!user) {
             throw new UnauthorizedException('Username yoki parol noto‘g‘ri');
+            
         }
+        
 
         const isPasswordValid = await Crypt.compare(password, user.password);
 
